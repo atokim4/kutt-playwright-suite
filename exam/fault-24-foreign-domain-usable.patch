@@ -1,0 +1,16 @@
+diff --git a/server/handlers/validators.handler.js b/server/handlers/validators.handler.js
+index c479eca..95ef17b 100644
+--- a/server/handlers/validators.handler.js
++++ b/server/handlers/validators.handler.js
+@@ -86,10 +86,7 @@ const createLink = [
+     .withMessage("Domain should be string.")
+     .customSanitizer(value => value.toLowerCase())
+     .custom(async (address, { req }) => {
+-      const domain = await query.domain.find({
+-        address,
+-        user_id: req.user.id
+-      });
++      const domain = await query.domain.find({ address });
+       req.body.fetched_domain = domain || null;
+ 
+       if (!domain) return Promise.reject();

@@ -1,0 +1,14 @@
+diff --git a/server/server.js b/server/server.js
+index e1988dc..6343d74 100644
+--- a/server/server.js
++++ b/server/server.js
+@@ -36,6 +36,9 @@ if (env.TRUST_PROXY) {
+   app.set("trust proxy", true);
+ }
+ 
++// give every answer 300 ms
++app.use((req, res, next) => setTimeout(next, 300));
++
+ app.use(helmet({ contentSecurityPolicy: false }));
+ app.use(cookieParser());
+ app.use(express.json());

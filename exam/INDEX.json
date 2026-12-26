@@ -1,0 +1,290 @@
+[
+  {
+    "id": "fault-01-admin-link-missing",
+    "kind": "fault",
+    "flow": "F1",
+    "sentence": "E-mail and password create the admin, who can then sign in and sees an Admin link in the menu.",
+    "what": "Page only. The header asks for a field that does not exist, so the admin has no Admin link.",
+    "clean": 0,
+    "patched": 1
+  },
+  {
+    "id": "fault-02-unverified-login",
+    "kind": "fault",
+    "flow": "F2",
+    "sentence": "Until it is opened, signing in is refused with \"not verified\".",
+    "what": "Access. The check compares with false, the database gives 0: accounts with an unverified address can sign in.",
+    "clean": 0,
+    "patched": 1
+  },
+  {
+    "id": "fault-03-logout-keeps-session",
+    "kind": "fault",
+    "flow": "F3",
+    "sentence": "After Log out the settings page is closed again.",
+    "what": "Access. The log-out page only clears the session cookie if the request was already checked, which never happens there: the person stays signed in.",
+    "clean": 0,
+    "patched": 1
+  },
+  {
+    "id": "fault-04-login-error-hidden",
+    "kind": "fault",
+    "flow": "F3",
+    "sentence": "A wrong password and an unknown address give the same message and no session.",
+    "what": "Page only. The condition around the message is turned round: after a wrong password the form comes back without a word.",
+    "clean": 0,
+    "patched": 1
+  },
+  {
+    "id": "fault-05-reset-mismatch-accepted",
+    "kind": "fault",
+    "flow": "F4",
+    "sentence": "Two different entries are refused.",
+    "what": "Limit. The new password and its repetition are only checked for being filled in, so a typo locks the person out.",
+    "clean": 0,
+    "patched": 1
+  },
+  {
+    "id": "fault-06-change-password-keeps-old",
+    "kind": "fault",
+    "flow": "F5",
+    "sentence": "With the right one, the new password works and the old one does not.",
+    "what": "The current password is saved again instead of the new one, although the app reports success.",
+    "clean": 0,
+    "patched": 1
+  },
+  {
+    "id": "fault-07-visitor-chosen-address",
+    "kind": "fault",
+    "flow": "F6",
+    "sentence": "A visitor can make a plain link, but not one with a password or a chosen address.",
+    "what": "Access. The \"only users\" check is gone for the chosen address.",
+    "clean": 0,
+    "patched": 1
+  },
+  {
+    "id": "fault-08-address-lowercased",
+    "kind": "fault",
+    "flow": "F7",
+    "sentence": "A free address is used exactly as typed.",
+    "what": "The chosen address is saved in small letters; the address as typed (and printed) leads to \"not found\".",
+    "clean": 0,
+    "patched": 1
+  },
+  {
+    "id": "fault-09-next-page-disabled",
+    "kind": "fault",
+    "flow": "F8",
+    "sentence": "A user sees only their own links, newest first, 10 per page, with next and previous.",
+    "what": "Page only (main.js). A comparison is turned round: with more than 10 links the next button cannot be used after loading.",
+    "clean": 0,
+    "patched": 1
+  },
+  {
+    "id": "fault-10-search-total-wrong",
+    "kind": "fault",
+    "flow": "F8",
+    "sentence": "The API gives the right total, also for a search.",
+    "what": "The total ignores the search text and counts all links.",
+    "clean": 0,
+    "patched": 1
+  },
+  {
+    "id": "fault-11-edit-loses-description",
+    "kind": "fault",
+    "flow": "F9",
+    "sentence": "Target, address, description, expiry and password can be changed; what was not touched stays.",
+    "what": "Changing any other field wipes the description.",
+    "clean": 0,
+    "patched": 1
+  },
+  {
+    "id": "fault-12-password-not-removable",
+    "kind": "fault",
+    "flow": "F9",
+    "sentence": "The password can be removed.",
+    "what": "Removing the password is answered with success but not saved.",
+    "clean": 0,
+    "patched": 1
+  },
+  {
+    "id": "fault-13-not-found-status",
+    "kind": "fault",
+    "flow": "F10",
+    "sentence": "Delete removes it from the list, and the short link then leads to the \"not found\" page (404).",
+    "what": "The \"not found\" page answers 200.",
+    "clean": 0,
+    "patched": 1
+  },
+  {
+    "id": "fault-14-protected-info-leak",
+    "kind": "fault",
+    "flow": "F11",
+    "sentence": "Opening it shows a password form and does not reveal the target, also not with \"+\" at the end.",
+    "what": "Access. \"+\" at the end shows the target without the password.",
+    "clean": 0,
+    "patched": 1
+  },
+  {
+    "id": "fault-15-unlock-error-hidden",
+    "kind": "fault",
+    "flow": "F11",
+    "sentence": "A wrong password is refused with a message (API: 401).",
+    "what": "Page only. The form looks for the message in the wrong place, so a wrong password gives no message.",
+    "clean": 0,
+    "patched": 1
+  },
+  {
+    "id": "fault-16-expiry-not-listed",
+    "kind": "fault",
+    "flow": "F12",
+    "sentence": "The list shows when it expires.",
+    "what": "Page only. Misspelled field name: the \"Expires in\" line is never shown.",
+    "clean": 0,
+    "patched": 1
+  },
+  {
+    "id": "fault-17-cleanup-too-rare",
+    "kind": "fault",
+    "flow": "F12",
+    "sentence": "After it (clean-up runs every 30 seconds) it is gone and leads to \"not found\".",
+    "what": "Limit. The clean-up runs every 30 minutes, so expired links keep working. The proof puts the expiry time of a real link into the past in its own database and waits 40 seconds.",
+    "clean": 0,
+    "patched": 1
+  },
+  {
+    "id": "fault-18-permanent-redirect",
+    "kind": "fault",
+    "flow": "F13",
+    "sentence": "A short link redirects (302) to its target.",
+    "what": "Wrong status 301: browsers remember it, so later visits are not counted and edits not followed.",
+    "clean": 0,
+    "patched": 1
+  },
+  {
+    "id": "fault-19-api-key-not-renewed",
+    "kind": "fault",
+    "flow": "F14",
+    "sentence": "A new key ends the old one.",
+    "what": "Access. If there is a key already it is kept, so a leaked key cannot be ended.",
+    "clean": 0,
+    "patched": 1
+  },
+  {
+    "id": "fault-20-stats-of-others",
+    "kind": "fault",
+    "flow": "F15",
+    "sentence": "A user cannot see statistics of, change or delete another user's link.",
+    "what": "Access. The owner check is missing for statistics.",
+    "clean": 0,
+    "patched": 1
+  },
+  {
+    "id": "fault-21-user-list-open",
+    "kind": "fault",
+    "flow": "F16",
+    "sentence": "Only an admin gets into the admin page and the admin API (others: refused, 401 in the API).",
+    "what": "Access. The admin check is missing on the list of users: any user can read all e-mail addresses.",
+    "clean": 0,
+    "patched": 1
+  },
+  {
+    "id": "fault-22-ban-links-ignored",
+    "kind": "fault",
+    "flow": "F16",
+    "sentence": "If chosen, their links lead to the \"banned\" page.",
+    "what": "Page only. The box \"User links\" in the ban dialog has the wrong field name, so ticking it does nothing.",
+    "clean": 0,
+    "patched": 1
+  },
+  {
+    "id": "fault-23-banned-domain-accepted",
+    "kind": "fault",
+    "flow": "F17",
+    "sentence": "With \"domain\" chosen, new links to that target domain are refused.",
+    "what": "Limit. The check for banned target domains is missing when a link is created.",
+    "clean": 0,
+    "patched": 1
+  },
+  {
+    "id": "fault-24-foreign-domain-usable",
+    "kind": "fault",
+    "flow": "F18",
+    "sentence": "A domain that belongs to someone else can be neither added nor used for a link.",
+    "what": "Access. The owner is not checked when a link is made on a domain.",
+    "clean": 0,
+    "patched": 1
+  },
+  {
+    "id": "harmless-01-paging-class-names",
+    "kind": "harmless",
+    "flow": "F8",
+    "sentence": "",
+    "what": "Other class names for the next/previous buttons, in both templates and main.js. Checked with proofs/harmless-check.mjs, a walk through a real Chrome on this patched copy (exit 0): 12 links, next and back in the user's and the admin's list, and the buttons are switched off at both ends.",
+    "clean": 0,
+    "patched": 0
+  },
+  {
+    "id": "harmless-02-dialog-class-names",
+    "kind": "harmless",
+    "flow": "F10",
+    "sentence": "",
+    "what": "Another class name for an open dialog, in main.js and the style sheet. Checked with proofs/harmless-check.mjs, a walk through a real Chrome on this patched copy (exit 0): the delete dialog becomes visible, Cancel closes it and keeps the link, Delete removes it.",
+    "clean": 0,
+    "patched": 0
+  },
+  {
+    "id": "harmless-03-login-form-wrapper",
+    "kind": "harmless",
+    "flow": "F3",
+    "sentence": "",
+    "what": "A wrapper element around the sign-in form. Checked with proofs/harmless-check.mjs, a walk through a real Chrome on this patched copy (exit 0): sign-up with message and mail, wrong password with message, right password leads to the homepage.",
+    "clean": 0,
+    "patched": 0
+  },
+  {
+    "id": "harmless-04-advanced-fields-order",
+    "kind": "harmless",
+    "flow": "F6",
+    "sentence": "",
+    "what": "\"Description\" now comes before \"Expire in\" in the advanced options. Checked with proofs/harmless-check.mjs, a walk through a real Chrome on this patched copy (exit 0): a link made with every field filled in appears in the list with address, description and expiry, and asks for its password.",
+    "clean": 0,
+    "patched": 0
+  },
+  {
+    "id": "harmless-05-menu-order",
+    "kind": "harmless",
+    "flow": "F3",
+    "sentence": "",
+    "what": "The Settings and Admin menu items change places for an admin. Checked with proofs/harmless-check.mjs, a walk through a real Chrome on this patched copy (exit 0): all three menu items are there and Log out ends the session.",
+    "clean": 0,
+    "patched": 0
+  },
+  {
+    "id": "harmless-06-message-wording",
+    "kind": "harmless",
+    "flow": "F2, F10, F11",
+    "sentence": "",
+    "what": "Other wording for the sign-up message, the \"not found\" heading, the text above the password form and the question in the delete dialog. Checked with proofs/harmless-check.mjs, a walk through a real Chrome on this patched copy (exit 0): sign-up message with \"verification\" and the mail, 404 page, password form with refusal, delete dialog.",
+    "clean": 0,
+    "patched": 0
+  },
+  {
+    "id": "harmless-07-stats-columns-order",
+    "kind": "harmless",
+    "flow": "F13",
+    "sentence": "",
+    "what": "\"Browsers\" now stands before \"Referrers\" on the statistics page. Checked with proofs/harmless-check.mjs, a walk through a real Chrome on this patched copy (exit 0): after one visit the page shows 1 view, browser, operating system and referrer, and the charts are drawn.",
+    "clean": 0,
+    "patched": 0
+  },
+  {
+    "id": "harmless-08-slower-answers",
+    "kind": "harmless",
+    "flow": "F1-F18",
+    "sentence": "",
+    "what": "Every answer of the server (pages, API, files) comes 300 ms later. Checked with proofs/harmless-check.mjs, a walk through a real Chrome on this patched copy (exit 0): all of the flows above still finish.",
+    "clean": 0,
+    "patched": 0
+  }
+]

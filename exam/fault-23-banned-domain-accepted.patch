@@ -1,0 +1,12 @@
+diff --git a/server/handlers/links.handler.js b/server/handlers/links.handler.js
+index 93a0a64..f0bc651 100644
+--- a/server/handlers/links.handler.js
++++ b/server/handlers/links.handler.js
+@@ -115,7 +115,6 @@ async function create(req, res) {
+         domain_id
+       }),
+     !customurl && utils.generateId(query, domain_id),
+-    validators.bannedDomain(targetDomain),
+     validators.bannedHost(targetDomain)
+   ]);
+   

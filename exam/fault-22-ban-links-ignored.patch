@@ -1,0 +1,13 @@
+diff --git a/server/views/partials/admin/dialog/ban_user.hbs b/server/views/partials/admin/dialog/ban_user.hbs
+index f75b167..7a5ff18 100644
+--- a/server/views/partials/admin/dialog/ban_user.hbs
++++ b/server/views/partials/admin/dialog/ban_user.hbs
+@@ -5,7 +5,7 @@
+   </p>
+   <div class="ban-checklist">
+     <label class="checkbox">
+-      <input id="ban-user-links" name="links" type="checkbox" />
++      <input id="ban-user-links" name="userLinks" type="checkbox" />
+       User links
+     </label>
+     <label class="checkbox">

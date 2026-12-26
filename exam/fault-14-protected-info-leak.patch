@@ -1,0 +1,13 @@
+diff --git a/server/handlers/links.handler.js b/server/handlers/links.handler.js
+index 93a0a64..72f9826 100644
+--- a/server/handlers/links.handler.js
++++ b/server/handlers/links.handler.js
+@@ -490,7 +490,7 @@ async function redirect(req, res, next) {
+ 
+   // 5. If wants to see link info, then redirect
+   const isRequestingInfo = /.*\+$/gi.test(req.params.id);
+-  if (isRequestingInfo && !link.password) {
++  if (isRequestingInfo) {
+     if (req.isHTML) {
+       res.render("url_info", { 
+         title: "Short link information",

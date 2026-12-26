@@ -1,0 +1,30 @@
+diff --git a/server/views/partials/header.hbs b/server/views/partials/header.hbs
+index 31c1b2b..d09e7a5 100644
+--- a/server/views/partials/header.hbs
++++ b/server/views/partials/header.hbs
+@@ -31,12 +31,6 @@
+         {{/unless}}
+       {{/unless}}
+       {{#if user}}
+-        <li>
+-          <a class="button primary" href="/settings" title="Settings">
+-            <span>{{> icons/cog}}</span>
+-            Settings
+-          </a>
+-        </li>
+         {{#if isAdmin}}
+           <li>
+             <a class="button secondary" href="/admin" title="Admin">
+@@ -45,6 +39,12 @@
+             </a>
+           </li>
+         {{/if}}
++        <li>
++          <a class="button primary" href="/settings" title="Settings">
++            <span>{{> icons/cog}}</span>
++            Settings
++          </a>
++        </li>
+         <li>
+           <a class="nav" href="/logout" title="Log out">
+             Log out

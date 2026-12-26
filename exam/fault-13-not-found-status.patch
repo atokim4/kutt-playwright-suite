@@ -1,0 +1,13 @@
+diff --git a/server/handlers/renders.handler.js b/server/handlers/renders.handler.js
+index 084bcf4..69b2b89 100644
+--- a/server/handlers/renders.handler.js
++++ b/server/handlers/renders.handler.js
+@@ -48,7 +48,7 @@ async function createAdmin(req, res) {
+ }
+ 
+ function notFound(req, res) {
+-  res.status(404).render("404", {
++  res.render("404", {
+     title: "404 - Not found"
+   });
+ }

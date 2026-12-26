@@ -1,0 +1,16 @@
+diff --git a/server/views/partials/links/tr.hbs b/server/views/partials/links/tr.hbs
+index 2e69a1b..d99032c 100644
+--- a/server/views/partials/links/tr.hbs
++++ b/server/views/partials/links/tr.hbs
+@@ -3,11 +3,6 @@
+     <a href="{{target}}" target="_blank" rel="noopener noreferrer">
+       {{target}}
+     </a>
+-    {{#if description}}
+-      <p class="description">
+-        {{description}}
+-      </p>
+-    {{/if}}
+   </td>
+   <td class="created-at">
+     {{relative_created_at}}

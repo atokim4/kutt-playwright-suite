@@ -1,0 +1,17 @@
+diff --git a/server/views/partials/auth/form.hbs b/server/views/partials/auth/form.hbs
+index e916d50..222425c 100644
+--- a/server/views/partials/auth/form.hbs
++++ b/server/views/partials/auth/form.hbs
+@@ -67,9 +67,9 @@
+       <a class="forgot-password" href="/reset-password" title="Reset password">Forgot your password?</a>
+     {{/if}}
+   {{/unless}}
+-  {{#unless errors}}
++  {{#if errors}}
+     {{#if error}}
+       <p class="error">{{error}}</p>
+     {{/if}}
+-  {{/unless}}
++  {{/if}}
+ </form>
+\ No newline at end of file

@@ -1,0 +1,13 @@
+diff --git a/static/scripts/main.js b/static/scripts/main.js
+index ab29a8e..7b856f5 100644
+--- a/static/scripts/main.js
++++ b/static/scripts/main.js
+@@ -181,7 +181,7 @@ function updateLinksNav() {
+   const skip = parseInt(skipElm.value);
+   const limit = parseInt(limitElm.value);
+   document.querySelectorAll(".pagination .next").forEach(elm => {
+-    elm.disabled = total <= skip + limit;
++    elm.disabled = total >= skip + limit;
+   });
+   document.querySelectorAll(".pagination .prev").forEach(elm => {
+     elm.disabled = skip <= 0;

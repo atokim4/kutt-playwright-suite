@@ -1,0 +1,12 @@
+diff --git a/server/routes/user.routes.js b/server/routes/user.routes.js
+index 1aad0d9..5026801 100644
+--- a/server/routes/user.routes.js
++++ b/server/routes/user.routes.js
+@@ -21,7 +21,6 @@ router.get(
+   locals.viewTemplate("partials/admin/users/table"),
+   asyncHandler(auth.apikey),
+   asyncHandler(auth.jwt),
+-  asyncHandler(auth.admin),
+   helpers.parseQuery,
+   locals.adminTable,
+   asyncHandler(user.getAdmin)

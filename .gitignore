@@ -1,0 +1,7 @@
+node_modules/
+app/
+.runs/
+test-results/
+playwright-report/
+exam/tmp/
+exam/copies/

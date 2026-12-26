@@ -1,0 +1,412 @@
+[
+  {
+    "id": "clean app",
+    "sha256": "",
+    "verdict": "still green",
+    "by": [],
+    "seconds": 38.1
+  },
+  {
+    "id": "fault-02-unverified-login",
+    "sha256": "3ce3026684cc48c4e95ff0a30251b00ffd331e112b0b82e19ee2b7db76c94d65",
+    "verdict": "caught",
+    "by": [
+      {
+        "test": "F2 the mailed link verifies the account, signs in, and works once",
+        "location": "accounts.spec.ts:55",
+        "error": "Error: expect(received).toBe(expected) // Object.is equality\nExpected: 400\nReceived: 200\n  61 |\n  62 |     const refused = await login(app, email, \"first-password\");\n> 63 |     expect(refused.status()).toBe(400);"
+      },
+      {
+        "test": "F2 the mailed link works for 60 minutes",
+        "location": "accounts.spec.ts:79",
+        "error": "Error: expect(received).toBe(expected) // Object.is equality\nExpected: 400\nReceived: 200\n  91 |     await clockApp.advanceClock(61);\n  92 |     await clockApp.visitor.get(late);\n> 93 |     expect((await login(clockApp, \"late@people.test\", \"first-password\")).status()).toBe(400);"
+      }
+    ],
+    "seconds": 67.3
+  },
+  {
+    "id": "fault-01-admin-link-missing",
+    "sha256": "a78a6ead56bf1e1f8d5d687cf15f94ba0e1da5f7be7191c6b975be639cc3bcdb",
+    "verdict": "caught",
+    "by": [
+      {
+        "test": "F1 an empty app asks for an admin once, and that admin can sign in",
+        "location": "accounts.spec.ts:20",
+        "error": "Error: expect(locator).toBeVisible() failed\nLocator: getByRole('link', { name: 'Admin', exact: true })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\nCall log:"
+      }
+    ],
+    "seconds": 72.6
+  },
+  {
+    "id": "fault-03-logout-keeps-session",
+    "sha256": "a3d7d32367c7de3ecbac568032216d846a69172733642c5d5d0e9b41bc9df8bf",
+    "verdict": "caught",
+    "by": [
+      {
+        "test": "F3 a user signs in, sees no Admin link, and signs out",
+        "location": "accounts.spec.ts:116",
+        "error": "Error: expect(received).toEqual(expected) // deep equality\n- Expected  -  1\n+ Received  + 12\n- Array []\n+ Array [\n+   Object {"
+      },
+      {
+        "test": "F16 a ban with links closes every door",
+        "location": "admin.spec.ts:66",
+        "error": "Error: expect(page).toHaveURL(expected) failed\nExpected: \"http://kutt.links.test:45237/banned\"\nReceived: \"http://kutt.links.test:45237/\"\nTimeout:  10000ms\nCall log:\n  - Expect \"toHaveURL\" with timeout 10000ms"
+      }
+    ],
+    "seconds": 64.1
+  },
+  {
+    "id": "fault-04-login-error-hidden",
+    "sha256": "7fd1125c98e4593f769a44804ff9a0be2a8868d47b791fef1003537ae35f15b1",
+    "verdict": "caught",
+    "by": [
+      {
+        "test": "F3 a wrong password and an unknown address look the same",
+        "location": "accounts.spec.ts:137",
+        "error": "Error: expect(locator).toBeVisible() failed\nLocator: getByText(/wrong|incorrect|invalid|not correct|not right|(does not|doesn.t) match/i).first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\nCall log:"
+      },
+      {
+        "test": "F16 a ban with links closes every door",
+        "location": "admin.spec.ts:66",
+        "error": "Error: expect(locator).toBeVisible() failed\nLocator: getByText(/banned|blocked/i).first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\nCall log:"
+      }
+    ],
+    "seconds": 75.2
+  },
+  {
+    "id": "fault-05-reset-mismatch-accepted",
+    "sha256": "0ce3662670bf894259435cda12f46aa26888bcd02b21c2c1f72a8fd9e037dbc3",
+    "verdict": "caught",
+    "by": [
+      {
+        "test": "F4 the mailed link sets a new password, once",
+        "location": "accounts.spec.ts:182",
+        "error": "Error: expect(locator).toBeVisible() failed\nLocator: getByText(/match|same|different/i).first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\nCall log:"
+      }
+    ],
+    "seconds": 67.8
+  },
+  {
+    "id": "fault-06-change-password-keeps-old",
+    "sha256": "3c329b14ccb7cc4caf2035704164e7995bfa677a775cfda21516d2ce05fdab43",
+    "verdict": "caught",
+    "by": [
+      {
+        "test": "F5 change the password in Settings",
+        "location": "accounts.spec.ts:230",
+        "error": "Error: expect(received).toBe(expected) // Object.is equality\nExpected: 200\nReceived: 401\n  244 |   await change(user.password, \"second-password\");\n  245 |   await expectMessage(form, says.saved);\n> 246 |   expect((await login(app, user.email, \"second-password\")).status()).toBe(200);"
+      }
+    ],
+    "seconds": 68.5
+  },
+  {
+    "id": "fault-07-visitor-chosen-address",
+    "sha256": "867a1d3191be89160702735bf1b8f433ac72a2f938ce0c124c5b1358d328feac",
+    "verdict": "caught",
+    "by": [
+      {
+        "test": "F6 a visitor can make a plain link only",
+        "location": "links.spec.ts:41",
+        "error": "Error: expect(received).toBe(expected) // Object.is equality\nExpected: 400\nReceived: 201\n  49 |     for (const extra of [{ password: \"open-sesame\" }, { customurl: app.unique(\"visitor\") }]) {\n  50 |       const answer = await app.visitor.post(\"/api/links\", { data: { target: \"https://shop.test/\", ...extra } });\n> 51 |       expect(answer.status()).toBe(400);"
+      }
+    ],
+    "seconds": 62
+  },
+  {
+    "id": "fault-08-address-lowercased",
+    "sha256": "7c42cd5d75c011633fb0c061d8fe7b47dcf139779e9a0d3e56117a2c90cd2a83",
+    "verdict": "caught",
+    "by": [
+      {
+        "test": "F7 letters, digits, - and _ only, and no reserved words",
+        "location": "links.spec.ts:99",
+        "error": "Error: expect(received).toMatchObject(expected)\n- Expected  - 1\n+ Received  + 1\n  Object {\n-   \"address\": \"Mixed_Case-09-19\",\n+   \"address\": \"mixed_case-09-19\","
+      }
+    ],
+    "seconds": 67.8
+  },
+  {
+    "id": "fault-10-search-total-wrong",
+    "sha256": "d61ac22fc93725ff3c8e93550fe017287b359c9dd5fa88352665556fb0293469",
+    "verdict": "caught",
+    "by": [
+      {
+        "test": "F8 search looks in target, address and description",
+        "location": "links.spec.ts:142",
+        "error": "Error: expect(received).toBe(expected) // Object.is equality\nExpected: 3\nReceived: 4\n  149 |     const found = await myLinks(user.api, \"?search=lantern\");\n  150 |     expect(found.data.map(link => link.id)).toEqual([byText.id, byAddress.id, byTarget.id]);\n> 151 |     expect(found.total).toBe(3);"
+      }
+    ],
+    "seconds": 55.4
+  },
+  {
+    "id": "fault-11-edit-loses-description",
+    "sha256": "d0991e7d39274791593e53f309963d79c8d9a6daba06f1b87e7d6f84357bed0e",
+    "verdict": "caught",
+    "by": [
+      {
+        "test": "F9 what was not touched stays",
+        "location": "links.spec.ts:217",
+        "error": "Error: expect(received).toMatchObject(expected)\n- Expected  - 1\n+ Received  + 1\n@@ -1,10 +1,10 @@\n  Object {\n    \"address\": \"keep-25\","
+      }
+    ],
+    "seconds": 50.2
+  },
+  {
+    "id": "fault-09-next-page-disabled",
+    "sha256": "98edc46b0ccc75fd2536475add0cac32e0b1954d871ec409d2ff66efe3021c34",
+    "verdict": "caught",
+    "by": [
+      {
+        "test": "F8 pages of ten, newest first, own links only",
+        "location": "links.spec.ts:117",
+        "error": "Test timeout of 60000ms exceeded.\nError: locator.click: Test timeout of 60000ms exceeded.\nBrowser logs:\n<launching> /opt/google/chrome/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --host-resolver-rules=MAP kutt.links.test 127.0.0.1,MAP *.links.test 127.0.0.1:45003,MAP *.test 127.0.0.1:43997,MAP * ~NOTFOUND,EXCLUDE 127.0.0.1 --user-data-dir=/tmp/playwright_chromiumdev_profile-eqeb1w --remote-debugging-pipe --no-startup-window\n<launched> pid=2720536\n[pid=2720536][err] [1226/065144.377377:WARNING:chrome/app/chrome_main_linux.cc:84] Read channel stable from /opt/google/chrome/CHROME_VERSION_EXTRA"
+      }
+    ],
+    "seconds": 102.5
+  },
+  {
+    "id": "fault-12-password-not-removable",
+    "sha256": "d2ae223120d7eeb3f012b7bd03c23893b933634a6f79e43d4522b901bee7775f",
+    "verdict": "caught",
+    "by": [
+      {
+        "test": "F9 what was not touched stays",
+        "location": "links.spec.ts:217",
+        "error": "Error: expect(received).toMatchObject(expected)\n- Expected  - 1\n+ Received  + 1\n  Object {\n    \"description\": \"Changed\",\n-   \"password\": false,"
+      }
+    ],
+    "seconds": 61.6
+  },
+  {
+    "id": "fault-13-not-found-status",
+    "sha256": "1655b4ad4d0ecacba35a309ccec8e2f825598808d5db9bce0ee6dd37e842d6d6",
+    "verdict": "caught",
+    "by": [
+      {
+        "test": "F10 delete a link after a question",
+        "location": "links.spec.ts:267",
+        "error": "Error: expect(received).toBe(expected) // Object.is equality\nExpected: 404\nReceived: 200\n  288 |\n  289 |   const answer = await page.goto(`/${drop.address}`);\n> 290 |   expect(answer?.status()).toBe(404);"
+      },
+      {
+        "test": "F13 an unknown address gives the 'not found' page",
+        "location": "visits.spec.ts:147",
+        "error": "Error: expect(received).toBe(expected) // Object.is equality\nExpected: 404\nReceived: 200\n  147 |   test(\"F13 an unknown address gives the 'not found' page\", async ({ page, app }) => {\n  148 |     const answer = await page.goto(`/${app.unique(\"nothing-here\")}`);\n> 149 |     expect(answer?.status()).toBe(404);"
+      }
+    ],
+    "seconds": 74.4
+  },
+  {
+    "id": "fault-14-protected-info-leak",
+    "sha256": "891e8d40f42836e5be015a85e7de0c200f6e1566fae39f2346407b907cb520d9",
+    "verdict": "caught",
+    "by": [
+      {
+        "test": "F11 only the right password leads to the target",
+        "location": "visits.spec.ts:6",
+        "error": "Error: expect(locator).toBeVisible() failed\nLocator: getByLabel('Password')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\nCall log:"
+      }
+    ],
+    "seconds": 81.6
+  },
+  {
+    "id": "fault-15-unlock-error-hidden",
+    "sha256": "c3eca7a9c8d88c5730102cd08eb045131be8678ab32038c8b2850619019bd0f0",
+    "verdict": "caught",
+    "by": [
+      {
+        "test": "F11 only the right password leads to the target",
+        "location": "visits.spec.ts:6",
+        "error": "Error: expect(locator).toBeVisible() failed\nLocator: getByText(/wrong|incorrect|invalid|not correct|not right|(does not|doesn.t) match/i).first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\nCall log:"
+      }
+    ],
+    "seconds": 67.7
+  },
+  {
+    "id": "fault-16-expiry-not-listed",
+    "sha256": "80c7a0d253dd7212e88bda847318f2bae94543ebabb53f0a4a64587b09b698d2",
+    "verdict": "caught",
+    "by": [
+      {
+        "test": "F9 changing everything in the form",
+        "location": "links.spec.ts:169",
+        "error": "Error: expect(locator).toContainText(expected) failed\nLocator: getByRole('row').filter({ has: getByRole('link', { name: 'kutt.links.test:42785/new-25', exact: true }) })\nTimeout: 10000ms\nExpected pattern: /3 hours/\nReceived string:  \"························\n              https://shop.test/new····························"
+      },
+      {
+        "test": "F12 the link works until its time is up",
+        "location": "visits.spec.ts:42",
+        "error": "Error: expect(locator).toContainText(expected) failed\nLocator: getByRole('row').filter({ has: getByRole('link', { name: 'kutt.links.test:37149/EQbAC5', exact: true }) })\nTimeout: 10000ms\nExpected pattern: /2 minutes|1 minute/\nReceived string:  \"························\n              https://shop.test/2-minutes···································"
+      }
+    ],
+    "seconds": 71.2
+  },
+  {
+    "id": "fault-17-cleanup-too-rare",
+    "sha256": "6605e2d19015a8450a3bb8572cf6544a2e7a9c195ea5a645bb80bb8768a054c3",
+    "verdict": "caught",
+    "by": [
+      {
+        "test": "F12 the link works until its time is up",
+        "location": "visits.spec.ts:42",
+        "error": "Error: expect(received).toEqual(expected) // deep equality\n- Expected  - 1\n+ Received  + 1\n  Object {\n-   \"location\": \"/404\",\n+   \"location\": \"https://shop.test/2-minutes\","
+      }
+    ],
+    "seconds": 67.1
+  },
+  {
+    "id": "fault-18-permanent-redirect",
+    "sha256": "4d43975c0b68dced24d0af83d9c3111bbd0d421a27dd8c7e27c060a7602b436c",
+    "verdict": "caught",
+    "by": [
+      {
+        "test": "F6 a user shortens a URL and finds it first in the list",
+        "location": "links.spec.ts:25",
+        "error": "Error: expect(received).toEqual(expected) // deep equality\n- Expected  - 1\n+ Received  + 1\n  Object {\n    \"location\": \"https://shop.test/sale?season=spring\",\n-   \"status\": 302,"
+      },
+      {
+        "test": "F6 a visitor can make a plain link only",
+        "location": "links.spec.ts:41",
+        "error": "Error: expect(received).toEqual(expected) // deep equality\n- Expected  - 1\n+ Received  + 1\n  Object {\n    \"location\": \"http://shop.test/visitor\",\n-   \"status\": 302,"
+      },
+      {
+        "test": "F13 people are counted, crawlers and '+' are not",
+        "location": "visits.spec.ts:104",
+        "error": "Error: expect(received).toEqual(expected) // deep equality\n- Expected  - 1\n+ Received  + 1\n  Object {\n    \"location\": \"https://shop.test/news\",\n-   \"status\": 302,"
+      }
+    ],
+    "seconds": 62.6
+  },
+  {
+    "id": "fault-19-api-key-not-renewed",
+    "sha256": "b9abdace6e9468c7ccc5a1618090278d44617f2f48082479a47b1feb879ab012",
+    "verdict": "caught",
+    "by": [
+      {
+        "test": "F14 made in Settings, replaced by the next one",
+        "location": "visits.spec.ts:162",
+        "error": "Error: expect(locator).not.toHaveText(expected) failed\nLocator:  getByText(/^\\s*[\\w-]{40}\\s*$/)\nExpected: not \"4mqDf5SBvHuMtVtgj6O1kOzZAhxuGo-4APIA1nWG\"\nReceived: \"\n        4mqDf5SBvHuMtVtgj6O1kOzZAhxuGo-4APIA1nWG\n      \""
+      }
+    ],
+    "seconds": 81.7
+  },
+  {
+    "id": "fault-20-stats-of-others",
+    "sha256": "202d9fee294ce3e23b67328964e2a257081e735463be5f2b091f65410f7f34e7",
+    "verdict": "caught",
+    "by": [
+      {
+        "test": "F15 a stranger can neither read, change nor delete a link",
+        "location": "visits.spec.ts:209",
+        "error": "Error: stats\nexpect(received).toBe(expected) // Object.is equality\nExpected: false\nReceived: true\n  218 |     };\n  219 |     for (const [what, answer] of Object.entries(attempts)) {"
+      }
+    ],
+    "seconds": 79.7
+  },
+  {
+    "id": "fault-21-user-list-open",
+    "sha256": "358b84fcc8fb680b68e3247e7978ae88b07dc54e34669a57be1fc9fb332f541d",
+    "verdict": "caught",
+    "by": [
+      {
+        "test": "F16 nobody else gets in",
+        "location": "admin.spec.ts:22",
+        "error": "Error: http://127.0.0.1:43367/api/users/admin\nexpect(received).toBe(expected) // Object.is equality\nExpected: 401\nReceived: 200\n  29 |     ];\n  30 |     for (const api of [user.api, app.visitor]) {"
+      }
+    ],
+    "seconds": 68.1
+  },
+  {
+    "id": "fault-22-ban-links-ignored",
+    "sha256": "2c93897b43339833df48384ba236996302d06afa2c582f5f1fde3f475af50ee8",
+    "verdict": "caught",
+    "by": [
+      {
+        "test": "F16 a ban with links closes every door",
+        "location": "admin.spec.ts:66",
+        "error": "Error: expect(page).toHaveURL(expected) failed\nExpected: \"http://kutt.links.test:43247/banned\"\nReceived: \"http://shop.test/banned-owner\"\nTimeout:  10000ms\nCall log:\n  - Expect \"toHaveURL\" with timeout 10000ms"
+      }
+    ],
+    "seconds": 74.8
+  },
+  {
+    "id": "fault-23-banned-domain-accepted",
+    "sha256": "5ab87ceb6cdc2e218aac79a9e21d5292a2852254169f99b0b9bd89760ef5cd18",
+    "verdict": "caught",
+    "by": [
+      {
+        "test": "F17 a banned target domain takes no new links",
+        "location": "admin.spec.ts:135",
+        "error": "Error: expect(received).toBe(expected) // Object.is equality\nExpected: 400\nReceived: 201\n  140 |     for (const target of [`https://${host}/other`, `https://www.${host}/`]) {\n  141 |       const answer = await stranger.api.post(\"/api/links\", { data: { target } });\n> 142 |       expect(answer.status()).toBe(400);"
+      }
+    ],
+    "seconds": 64.6
+  },
+  {
+    "id": "fault-24-foreign-domain-usable",
+    "sha256": "769155698ee14828eb94c2c7d1070db17cc130538efac5973ae8ac01851566d9",
+    "verdict": "caught",
+    "by": [
+      {
+        "test": "F18 somebody else's domain is off limits",
+        "location": "domains.spec.ts:57",
+        "error": "Error: expect(received).toBe(expected) // Object.is equality\nExpected: 400\nReceived: 201\n  60 |     expect((await addDomain(stranger, domain, \"http://evil.test/\")).status()).toBe(400);\n  61 |     const link = await stranger.api.post(\"/api/links\", { data: { target: \"https://shop.test/\", domain } });\n> 62 |     expect(link.status()).toBe(400);"
+      }
+    ],
+    "seconds": 65.3
+  },
+  {
+    "id": "harmless-01-paging-class-names",
+    "sha256": "5c0a84e54dcb27a40836547c4195fea0d51d00dacef57693f1adf936a91fe67a",
+    "verdict": "still green",
+    "by": [],
+    "seconds": 68.2
+  },
+  {
+    "id": "harmless-02-dialog-class-names",
+    "sha256": "05e0fc597f1d283f99ca38b04cbdede7a679115c388ceea470d11c27db39ff12",
+    "verdict": "still green",
+    "by": [],
+    "seconds": 72.1
+  },
+  {
+    "id": "harmless-03-login-form-wrapper",
+    "sha256": "796b08a1f26a17d908e98b92d87aee9495d59319605dcc00f1c8186b7bde4dd7",
+    "verdict": "still green",
+    "by": [],
+    "seconds": 69.7
+  },
+  {
+    "id": "harmless-04-advanced-fields-order",
+    "sha256": "fd0b14d7396a8abbb67fc9a7b2909c721a4a490b288a5a1f6f89d6c772e81345",
+    "verdict": "still green",
+    "by": [],
+    "seconds": 65.6
+  },
+  {
+    "id": "harmless-05-menu-order",
+    "sha256": "dfd8f365bee2e09b5e57d9063ceee875d611f683fe51eca4abd00bdda77df73d",
+    "verdict": "still green",
+    "by": [],
+    "seconds": 67
+  },
+  {
+    "id": "harmless-06-message-wording",
+    "sha256": "be69f26f29153ffbe47ef4b63effe6f0824422ebc7beba887d18ba8432a8331d",
+    "verdict": "still green",
+    "by": [],
+    "seconds": 68.5
+  },
+  {
+    "id": "harmless-07-stats-columns-order",
+    "sha256": "5d1c51faada24bce64cf8bc28bfc2e868614d73518e684cb4ef40dc36eec05b0",
+    "verdict": "still green",
+    "by": [],
+    "seconds": 67.9
+  },
+  {
+    "id": "harmless-08-slower-answers",
+    "sha256": "8069c76e05e13cfdb86e8cc5f6df7361bc61978bdbae371ad461d12255f26f77",
+    "verdict": "still green",
+    "by": [],
+    "seconds": 146.3
+  }
+]

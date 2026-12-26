@@ -1,0 +1,13 @@
+diff --git a/server/handlers/auth.handler.js b/server/handlers/auth.handler.js
+index f103d29..31da6c4 100644
+--- a/server/handlers/auth.handler.js
++++ b/server/handlers/auth.handler.js
+@@ -236,7 +236,7 @@ async function resetPassword(req, res) {
+     { email: req.body.email },
+     {
+       reset_password_token: randomUUID(),
+-      reset_password_expires: utils.dateToUTC(addMinutes(new Date(), 30))
++      reset_password_expires: utils.dateToUTC(addMinutes(new Date(), 300))
+     }
+   );
+ 

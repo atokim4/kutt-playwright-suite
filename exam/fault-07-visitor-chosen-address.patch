@@ -1,0 +1,13 @@
+diff --git a/server/handlers/validators.handler.js b/server/handlers/validators.handler.js
+index c479eca..87bd3c9 100644
+--- a/server/handlers/validators.handler.js
++++ b/server/handlers/validators.handler.js
+@@ -39,8 +39,6 @@ const createLink = [
+     .withMessage("Password length must be between 3 and 64."),
+   body("customurl")
+     .optional({ nullable: true, checkFalsy: true })
+-    .custom(checkUser)
+-    .withMessage("Only users can use this field.")
+     .isString()
+     .trim()
+     .isLength({ min: 1, max: 64 })

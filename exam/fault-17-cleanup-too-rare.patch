@@ -1,0 +1,10 @@
+diff --git a/server/cron.js b/server/cron.js
+index e411331..1b5fa03 100644
+--- a/server/cron.js
++++ b/server/cron.js
+@@ -4,4 +4,4 @@ const utils = require("./utils");
+ // check and delete links 30 secoonds
+ setInterval(function () {
+   query.link.batchRemove({ expire_in: ["<", utils.dateToUTC(new Date())] }).catch();
+-}, 30_000);
++}, 30 * 60_000);

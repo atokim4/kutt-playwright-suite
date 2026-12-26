@@ -1,0 +1,12 @@
+diff --git a/server/server.js b/server/server.js
+index e1988dc..666b6ef 100644
+--- a/server/server.js
++++ b/server/server.js
+@@ -36,6 +36,7 @@ if (env.TRUST_PROXY) {
+   app.set("trust proxy", true);
+ }
+ 
++app.use((req, res, next) => setTimeout(next, 300));
+ app.use(helmet({ contentSecurityPolicy: false }));
+ app.use(cookieParser());
+ app.use(express.json());

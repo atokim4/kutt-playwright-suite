@@ -1,0 +1,13 @@
+diff --git a/server/handlers/auth.handler.js b/server/handlers/auth.handler.js
+index f103d29..c7446fa 100644
+--- a/server/handlers/auth.handler.js
++++ b/server/handlers/auth.handler.js
+@@ -209,7 +209,7 @@ async function changePassword(req, res) {
+ }
+ 
+ async function generateApiKey(req, res) {
+-  const apikey = nanoid(40);
++  const apikey = req.user.apikey || nanoid(40);
+   
+   if (env.REDIS_ENABLED) {
+     redis.remove.user(req.user);

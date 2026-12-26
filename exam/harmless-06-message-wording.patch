@@ -1,0 +1,51 @@
+diff --git a/server/views/404.hbs b/server/views/404.hbs
+index 43ac871..0749276 100644
+--- a/server/views/404.hbs
++++ b/server/views/404.hbs
+@@ -1,7 +1,7 @@
+ {{> header}}
+ <div id="notfound" class="section-container">
+   <h2>
+-    404 | Link could not be found.
++    404 | We could not find this link.
+   </h2>
+   <a class="back-to-home" href="/">
+     ← Back to homepage
+diff --git a/server/views/partials/auth/verify.hbs b/server/views/partials/auth/verify.hbs
+index 7646a47..4f14882 100644
+--- a/server/views/partials/auth/verify.hbs
++++ b/server/views/partials/auth/verify.hbs
+@@ -1,5 +1,5 @@
+ <div class="login-signup-message">
+   <h1>
+-    A verification email has been sent to you.
++    We have sent you a verification email.
+   </h1>
+ </div>
+\ No newline at end of file
+diff --git a/server/views/partials/links/dialog/delete.hbs b/server/views/partials/links/dialog/delete.hbs
+index 96e05cb..6b8b6b5 100644
+--- a/server/views/partials/links/dialog/delete.hbs
++++ b/server/views/partials/links/dialog/delete.hbs
+@@ -1,7 +1,7 @@
+ <div class="content">
+   <h2>Delete link?</h2>
+   <p>
+-    Are you sure do you want to delete the link &quot;<b>{{link}}</b>&quot;?
++    The link &quot;<b>{{link}}</b>&quot; will be removed for good. Continue?
+   </p>
+   <div class="buttons">
+     <button type="button" hx-on:click="closeDialog()">Cancel</button>
+diff --git a/server/views/protected.hbs b/server/views/protected.hbs
+index 93d2be4..51017ab 100644
+--- a/server/views/protected.hbs
++++ b/server/views/protected.hbs
+@@ -4,7 +4,7 @@
+     Protected link.
+   </h2>
+   <p>
+-    Enter the password to be redirected to the link.
++    This link asks for a password. Type it to continue.
+   </p>
+   {{> protected/form}}
+ </section>

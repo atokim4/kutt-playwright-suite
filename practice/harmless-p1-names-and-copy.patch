@@ -1,0 +1,57 @@
+diff --git a/server/handlers/links.handler.js b/server/handlers/links.handler.js
+index 93a0a64..72aa85e 100644
+--- a/server/handlers/links.handler.js
++++ b/server/handlers/links.handler.js
+@@ -127,7 +127,7 @@ async function create(req, res) {
+   
+   // Check if custom link already exists
+   if (tasks[1]) {
+-    const error = "Custom URL is already in use.";
++    const error = "That address is already taken.";
+     res.locals.errors = { customurl: error };
+     throw new CustomError(error);
+   }
+@@ -222,9 +222,9 @@ async function edit(req, res) {
+ 
+   // Check if custom link already exists
+   if (tasks[0]) {
+-    const error = "Custom URL is already in use.";
++    const error = "That address is already taken.";
+     res.locals.errors = { address: error };
+-    throw new CustomError("Custom URL is already in use.");
++    throw new CustomError("That address is already taken.");
+   }
+ 
+   // Update link
+@@ -315,9 +315,9 @@ async function editAdmin(req, res) {
+ 
+   // Check if custom link already exists
+   if (tasks[0]) {
+-    const error = "Custom URL is already in use.";
++    const error = "That address is already taken.";
+     res.locals.errors = { address: error };
+-    throw new CustomError("Custom URL is already in use.");
++    throw new CustomError("That address is already taken.");
+   }
+ 
+   // Update link
+diff --git a/server/views/partials/links/tr.hbs b/server/views/partials/links/tr.hbs
+index 2e69a1b..84d8ea4 100644
+--- a/server/views/partials/links/tr.hbs
++++ b/server/views/partials/links/tr.hbs
+@@ -1,5 +1,5 @@
+ <tr id="tr-{{id}}" {{#if swap_oob}}hx-swap-oob="true"{{/if}}>
+-  <td class="original-url right-fade">
++  <td class="col-target fade">
+     <a href="{{target}}" target="_blank" rel="noopener noreferrer">
+       {{target}}
+     </a>
+@@ -32,7 +32,7 @@
+       {{link.link}}
+     </a>
+   </td>
+-  <td class="views">
++  <td class="col-count">
+     {{visit_count}}
+   </td>
+     {{> links/actions}}

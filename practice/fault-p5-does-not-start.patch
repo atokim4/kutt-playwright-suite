@@ -1,0 +1,9 @@
+diff --git a/server/server.js b/server/server.js
+index e1988dc..9861be1 100644
+--- a/server/server.js
++++ b/server/server.js
+@@ -90,3 +90,4 @@ app.use(helpers.error);
+ app.listen(env.PORT, () => {
+   console.log(`> Ready on http://localhost:${env.PORT}`);
+ });
++throw new Error("broken on purpose");

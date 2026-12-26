@@ -1,0 +1,40 @@
+diff --git a/server/views/partials/shortener.hbs b/server/views/partials/shortener.hbs
+index 802dcbc..e69479e 100644
+--- a/server/views/partials/shortener.hbs
++++ b/server/views/partials/shortener.hbs
+@@ -110,17 +110,6 @@
+         </label>
+       </div>
+       <div class="advanced-input-wrapper">
+-        <label class="expire-in {{#if errors.expire_in}}error{{/if}}">
+-          Expire in:
+-          <input 
+-            type="text" 
+-            id="expire_in" 
+-            name="expire_in" 
+-            placeholder="2 minutes/hours/days" 
+-            hx-preserve="true" 
+-          />
+-          {{#if errors.expire_in}}<p class="error">{{errors.expire_in}}</p>{{/if}}
+-        </label>
+         <label class="description {{#if errors.description}}error{{/if}}">
+           Description:
+           <input 
+@@ -132,6 +121,17 @@
+           />
+           {{#if errors.description}}<p class="error">{{errors.description}}</p>{{/if}}
+         </label>
++        <label class="expire-in {{#if errors.expire_in}}error{{/if}}">
++          Expire in:
++          <input 
++            type="text" 
++            id="expire_in" 
++            name="expire_in" 
++            placeholder="2 minutes/hours/days" 
++            hx-preserve="true" 
++          />
++          {{#if errors.expire_in}}<p class="error">{{errors.expire_in}}</p>{{/if}}
++        </label>
+       </div>
+     </section>
+   </form>

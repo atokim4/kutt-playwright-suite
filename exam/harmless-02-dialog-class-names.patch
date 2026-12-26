@@ -1,0 +1,26 @@
+diff --git a/static/css/styles.css b/static/css/styles.css
+index 14a608a..c5181a9 100644
+--- a/static/css/styles.css
++++ b/static/css/styles.css
+@@ -762,7 +762,7 @@ table .tab a:not(.active):hover {
+   animation: fadein 0.2s ease-in-out;
+ }
+ 
+-.dialog.open { display: flex; }
++.dialog.is-open { display: flex; }
+ 
+ .dialog .box {
+   min-width: 450px;
+diff --git a/static/scripts/main.js b/static/scripts/main.js
+index ab29a8e..ab526f3 100644
+--- a/static/scripts/main.js
++++ b/static/scripts/main.js
+@@ -121,7 +121,7 @@ function handleShortURLCopyLink(element) {
+ function openDialog(id, name) {
+   const dialog = document.getElementById(id);
+   if (!dialog) return;
+-  dialog.classList.add("open");
++  dialog.classList.add("is-open");
+   if (name) {
+     dialog.classList.add(name);
+   }

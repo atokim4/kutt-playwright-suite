@@ -1,0 +1,13 @@
+diff --git a/server/handlers/links.handler.js b/server/handlers/links.handler.js
+index 93a0a64..16bcd80 100644
+--- a/server/handlers/links.handler.js
++++ b/server/handlers/links.handler.js
+@@ -27,7 +27,7 @@ async function get(req, res) {
+ 
+   const [data, total] = await Promise.all([
+     query.link.get(match, { limit, search, skip }),
+-    query.link.total(match, { search })
++    query.link.total(match)
+   ]);
+ 
+   if (req.isHTML) {

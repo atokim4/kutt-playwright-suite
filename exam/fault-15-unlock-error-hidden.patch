@@ -1,0 +1,13 @@
+diff --git a/server/views/partials/protected/form.hbs b/server/views/partials/protected/form.hbs
+index af28f5b..cac7f59 100644
+--- a/server/views/partials/protected/form.hbs
++++ b/server/views/partials/protected/form.hbs
+@@ -28,6 +28,6 @@
+         Unlock & Go
+       </button>
+     </div>
+-    {{#if error}}<p class="error">{{error}}</p>{{/if}}
++    {{#if errors.password}}<p class="error">{{error}}</p>{{/if}}
+   {{/if}}
+ </form>
+\ No newline at end of file

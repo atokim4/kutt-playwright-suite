@@ -1,0 +1,13 @@
+diff --git a/server/views/partials/links/tr.hbs b/server/views/partials/links/tr.hbs
+index 2e69a1b..6d93f08 100644
+--- a/server/views/partials/links/tr.hbs
++++ b/server/views/partials/links/tr.hbs
+@@ -11,7 +11,7 @@
+   </td>
+   <td class="created-at">
+     {{relative_created_at}}
+-    {{#if relative_expire_in}}
++    {{#if expires_in}}
+       <p class="description">
+         Expires in {{relative_expire_in}}
+       </p>

@@ -1,0 +1,77 @@
+diff --git a/server/views/partials/admin/table_nav.hbs b/server/views/partials/admin/table_nav.hbs
+index 20ce884..7a6b0d4 100644
+--- a/server/views/partials/admin/table_nav.hbs
++++ b/server/views/partials/admin/table_nav.hbs
+@@ -6,10 +6,10 @@
+   </div>
+   <div class="nav-divider"></div>
+   <div id="pagination" class="pagination">
+-    <button type="button" class="nav prev" onclick="setLinksSkip(event, 'prev')" disabled="true">
++    <button type="button" class="nav page-back" onclick="setLinksSkip(event, 'prev')" disabled="true">
+       {{> icons/chevron_left}}
+     </button>
+-    <button type="button" class="nav next" onclick="setLinksSkip(event, 'next')">
++    <button type="button" class="nav page-forward" onclick="setLinksSkip(event, 'next')">
+       {{> icons/chevron_right}}
+     </button>
+   </div>
+diff --git a/server/views/partials/links/nav.hbs b/server/views/partials/links/nav.hbs
+index 20ce884..7a6b0d4 100644
+--- a/server/views/partials/links/nav.hbs
++++ b/server/views/partials/links/nav.hbs
+@@ -6,10 +6,10 @@
+   </div>
+   <div class="nav-divider"></div>
+   <div id="pagination" class="pagination">
+-    <button type="button" class="nav prev" onclick="setLinksSkip(event, 'prev')" disabled="true">
++    <button type="button" class="nav page-back" onclick="setLinksSkip(event, 'prev')" disabled="true">
+       {{> icons/chevron_left}}
+     </button>
+-    <button type="button" class="nav next" onclick="setLinksSkip(event, 'next')">
++    <button type="button" class="nav page-forward" onclick="setLinksSkip(event, 'next')">
+       {{> icons/chevron_right}}
+     </button>
+   </div>
+diff --git a/static/scripts/main.js b/static/scripts/main.js
+index ab29a8e..aa02dde 100644
+--- a/static/scripts/main.js
++++ b/static/scripts/main.js
+@@ -164,10 +164,10 @@ function setLinksSkip(event, action) {
+   const limit = parseInt(limitElm.value);
+   const total = parseInt(totalElm.value);
+   skipElm.value = action === "next" ? skip + limit : Math.max(skip - limit, 0);
+-  document.querySelectorAll(".pagination .next").forEach(elm => {
++  document.querySelectorAll(".pagination .page-forward").forEach(elm => {
+     elm.disabled = total <= parseInt(skipElm.value) + limit;
+   });
+-  document.querySelectorAll(".pagination .prev").forEach(elm => {
++  document.querySelectorAll(".pagination .page-back").forEach(elm => {
+     elm.disabled = parseInt(skipElm.value) <= 0;
+   });
+ }
+@@ -180,10 +180,10 @@ function updateLinksNav() {
+   const total = parseInt(totalElm.value);
+   const skip = parseInt(skipElm.value);
+   const limit = parseInt(limitElm.value);
+-  document.querySelectorAll(".pagination .next").forEach(elm => {
++  document.querySelectorAll(".pagination .page-forward").forEach(elm => {
+     elm.disabled = total <= skip + limit;
+   });
+-  document.querySelectorAll(".pagination .prev").forEach(elm => {
++  document.querySelectorAll(".pagination .page-back").forEach(elm => {
+     elm.disabled = skip <= 0;
+   });
+ }
+@@ -198,10 +198,10 @@ function resetTableNav() {
+   const total = parseInt(totalElm.value);
+   const skip = parseInt(skipElm.value);
+   const limit = parseInt(limitElm.value);
+-  document.querySelectorAll(".pagination .next").forEach(elm => {
++  document.querySelectorAll(".pagination .page-forward").forEach(elm => {
+     elm.disabled = total <= skip + limit;
+   });
+-  document.querySelectorAll(".pagination .prev").forEach(elm => {
++  document.querySelectorAll(".pagination .page-back").forEach(elm => {
+     elm.disabled = skip <= 0;
+   });
+   document.querySelectorAll("table .nav .limit button").forEach(b => {

@@ -1,0 +1,13 @@
+diff --git a/server/handlers/links.handler.js b/server/handlers/links.handler.js
+index 93a0a64..27b5deb 100644
+--- a/server/handlers/links.handler.js
++++ b/server/handlers/links.handler.js
+@@ -234,7 +234,7 @@ async function edit(req, res) {
+     },
+     {
+       ...(address && { address }),
+-      ...(description && { description }),
++      description: description || null,
+       ...(target && { target }),
+       ...(expire_in && { expire_in }),
+       ...((password || password === null) && { password })

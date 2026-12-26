@@ -1,0 +1,13 @@
+diff --git a/server/handlers/renders.handler.js b/server/handlers/renders.handler.js
+index 084bcf4..66d74ba 100644
+--- a/server/handlers/renders.handler.js
++++ b/server/handlers/renders.handler.js
+@@ -30,7 +30,7 @@ async function login(req, res) {
+ }
+ 
+ function logout(req, res) {
+-  utils.deleteCurrentToken(res);
++  if (req.user) utils.deleteCurrentToken(res);
+   res.render("logout", {
+     title: "Logging out.."
+   });

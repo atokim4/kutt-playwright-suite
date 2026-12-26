@@ -1,0 +1,12 @@
+diff --git a/server/handlers/links.handler.js b/server/handlers/links.handler.js
+index 93a0a64..55218e9 100644
+--- a/server/handlers/links.handler.js
++++ b/server/handlers/links.handler.js
+@@ -612,7 +612,6 @@ async function stats(req, res) {
+   const uuid = req.params.id;
+ 
+   const link = await query.link.find({
+-    ...(!user.admin && { user_id: user.id }),
+     uuid
+   });
+ 

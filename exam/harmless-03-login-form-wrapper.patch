@@ -1,0 +1,14 @@
+diff --git a/server/views/login.hbs b/server/views/login.hbs
+index 4588ba9..30d85ef 100644
+--- a/server/views/login.hbs
++++ b/server/views/login.hbs
+@@ -2,6 +2,8 @@
+ {{#if login_disabled}}
+   {{> auth/login_disabled}}
+ {{else}}
+-  {{> auth/form}}
++  <div class="login-form-holder">
++    {{> auth/form}}
++  </div>
+ {{/if}}
+ {{> footer}}

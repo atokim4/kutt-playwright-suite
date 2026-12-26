@@ -1,0 +1,27 @@
+{
+  "name": "kutt-browser-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright suite for a public link shortener that ships without tests",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "app": "node tools/fetch-app.ts",
+    "test": "playwright test",
+    "types": "tsc --noEmit",
+    "faults": "node tools/faults.ts",
+    "stability": "node tools/stability.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/mailparser": "3.9.0",
+    "@types/node": "22.20.8",
+    "@types/smtp-server": "3.5.13",
+    "mailparser": "3.15.13",
+    "smtp-server": "3.23.3",
+    "typescript": "7.1.2"
+  }
+}

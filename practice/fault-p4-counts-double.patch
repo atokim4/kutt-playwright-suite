@@ -1,0 +1,13 @@
+diff --git a/server/queries/link.queries.js b/server/queries/link.queries.js
+index 12f5480..0baa3f6 100644
+--- a/server/queries/link.queries.js
++++ b/server/queries/link.queries.js
+@@ -292,7 +292,7 @@ async function update(match, update) {
+ }
+ 
+ function incrementVisit(match) {
+-  return knex("links").where(match).increment("visit_count", 1);
++  return knex("links").where(match).increment("visit_count", 2);
+ }
+ 
+ module.exports = {

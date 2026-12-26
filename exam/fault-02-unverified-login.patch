@@ -1,0 +1,13 @@
+diff --git a/server/handlers/auth.handler.js b/server/handlers/auth.handler.js
+index f103d29..0e86b2d 100644
+--- a/server/handlers/auth.handler.js
++++ b/server/handlers/auth.handler.js
+@@ -53,7 +53,7 @@ function authenticate(type, error, isStrict, redirect) {
+         throw new CustomError("You're banned from using this website.", 403);
+       }
+ 
+-      if (user && isStrict && !user.verified) {
++      if (user && isStrict && user.verified === false) {
+         throw new CustomError("Your email address is not verified. " +
+           "Sign up to get the verification link again.", 400);
+       }
